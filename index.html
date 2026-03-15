@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThemeRoller Assignment</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="jquery-ui.min.css">
+    <script src="external/jquery/jquery.js"></script>
+    <script src="jquery-ui.min.js"></script>
+
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>ThemeRoller Assignment</h1>
+
+        <a href="#" title="Thanks for hovering" class="tooltip">HOVER FOR INSTRUCTIONS</a>
+
+        <div id="accordion">
+            <h3>Task 1</h3>
+            <div>
+                <p>Please select a date in the calendar for an appointment.</p>
+            </div>
+            <h3>Task 2</h3>
+            <div>
+                <p>Please make sure to confirm the appointment by selecting, "Confirm Appointment", after selecting a
+                    date.</p>
+            </div>
+        </div>
+
+        <div id="datepicker"></div>
+        <h2 id="dateText"></h2>
+
+
+        <button id="resetBtn">Confirm Appointment</button>
+        <!-- <div id="element"></div> -->
+
+
+
+    </div>
+
+
+
+
+    <script>
+
+        //Reset page function below
+
+        function resetPage() {
+
+            $("#datepicker").datepicker("setDate", new Date());
+
+            var selectedDate = $("#datepicker").datepicker("getDate");
+
+            var formattedDate = $.datepicker.formatDate("mm/dd/yy", selectedDate);
+
+            //confirmation message 
+            document.getElementById("dateText").innerText =
+                "Your appointment for " + formattedDate + " has been confirmed. Thanks!";
+
+            // Reset accordion
+            $("#accordion").accordion("option", "active", false);
+
+            // Scroll to top
+            $('html, body').animate({ scrollTop: 0 }, 400);
+        }
+
+        // Tool Picker Script Here
+        $("[title]").tooltip({
+            position: {
+                my: "left top",
+                at: "right top"
+            },
+            tooltipClass: "my-tooltip"
+        });
+
+        // Customizing tooltip content:
+        $("[title]").tooltip({
+            content: function () {
+                return $(this).prop("title") + " - Click through the accordion for further instruction!";
+            }
+        });
+
+
+        // Accordion Script Here
+        $("#accordion").accordion({
+            collapsible: true,
+            active: false,
+            heightStyle: "content"
+        });
+
+        //Date Picker Script Here 
+        $("#datepicker").datepicker({
+            dateFormat: "mm/dd/yy",
+            showButtonPanel: true,
+            changeMonth: false,
+            changeYear: false,
+            onSelect: function (dateText, inst) {
+                console.log("Date selected:", dateText);
+                document.getElementById("dateText").innerText = ("You have selected " + dateText + ". Confirm availability below."
+                )
+            }
+        });
+
+        // Setting a specific date programmatically:
+        $("#datepicker").datepicker("setDate", "03/01/2026");
+
+        // Disabling specific dates
+        $("#datepicker").datepicker("option", "beforeShowDay", function (date) {
+            let day = date.getDay();
+            return [(day != 0 && day != 6), ""];
+        });
+
+
+        //reset page function
+        $("#resetBtn").click(function () {
+            resetPage();
+        });
+
+    </script>
+</body>
+
+</html>
